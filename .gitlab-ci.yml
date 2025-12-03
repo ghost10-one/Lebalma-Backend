@@ -1,0 +1,60 @@
+# .gitlab-ci.yml - Symfony + API-Platform ultra simple
+stages:
+  - install
+  - build
+  - deploy
+
+# Cache pour optimiser
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - vendor/
+    - ~/.composer/cache/
+
+# Image PHP
+image: php:8.2-cli
+
+before_script:
+  - apt-get update && apt-get install -y git unzip curl
+  - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+  - docker-php-ext-install pdo pdo_mysql
+
+# Installation des dépendances
+install:
+  stage: install
+  script:
+    - echo "📦 Installation des dépendances..."
+    - composer install --no-progress --no-interaction --optimize-autoloader
+  artifacts:
+    paths:
+      - vendor/
+    expire_in: 1 hour
+
+# Build simple
+build:
+  stage: build
+  script:
+    - echo "🔨 Build de l'application..."
+    - php bin/console cache:clear --env=prod --no-debug
+    - php bin/console assets:install public
+  dependencies:
+    - install
+  artifacts:
+    paths:
+      - public/build/
+      - var/
+    expire_in: 1 week
+
+# Déploiement manuel sur serveur
+deploy:
+  stage: deploy
+  script:
+    - echo "🚀 Déploiement manuel requis"
+    - echo "Pour déployer :"
+    - echo "1. git pull"
+    - echo "2. composer install"
+    - echo "3. php bin/console doctrine:migrations:migrate"
+    - echo "4. php bin/console cache:clear"
+  only:
+    - main
+  when: manual

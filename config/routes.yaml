@@ -1,0 +1,23 @@
+api_login:
+    path: /api/auth/login
+    methods: ['POST']
+
+customers_search:
+    path: /api/customers/search
+    controller: App\Controller\CustomerSearchController
+    methods: ['GET']
+
+customer_credit_sales:
+    path: /api/customers/{id}/credit-sales
+    controller: App\Controller\CustomerCreditSalesController
+    methods: ['GET']
+
+credit_sale_installments:
+    path: /api/credit-sales/{id}/installments
+    controller: App\Controller\CreditSaleInstallmentsController
+    methods: ['GET']
+
+customer_installments:
+    path: /api/customers/{id}/installments
+    controller: App\Controller\CustomerInstallmentsController
+    methods: ['GET']
