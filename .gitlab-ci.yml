@@ -47,6 +47,7 @@ build:
 
 # Déploiement manuel sur serveur
 deploy:
+
   stage: deploy
   script:
     - echo "🚀 Déploiement manuel requis"
